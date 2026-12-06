@@ -13,6 +13,8 @@ function BirthdayForm({ onSubmit }) {
     e.preventDefault();
 
     const days = calculateDaysUntilBirthday(dob);
+
+    onSubmit({ name, days });
     console.log({ name, days });
   }
 
@@ -48,7 +50,6 @@ function BirthdayForm({ onSubmit }) {
 
         <button type="submit">Calculate Days Until Birthday</button>
       </form>
-      <pre>{JSON.stringify({ name, dob }, null, 2)}</pre>
     </>
   );
 }
