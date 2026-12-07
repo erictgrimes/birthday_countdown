@@ -1,0 +1,25 @@
+.dob-picker {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.3fr;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.dob-picker select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 8px;
+    border: 1px solid #87cdf2;
+    border-radius: 8px;
+    background-color: #222222;
+    color: white;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+
+}
+
+.dob-picker select:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}

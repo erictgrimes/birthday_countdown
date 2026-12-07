@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { calculateDaysUntilBirthday } from "./utils/calculateDaysUntilBirthday";
+import DateOfBirthPicker from "./DateOfBirthPicker.jsx";
+import "./BirthdayForm.css";
+
 
 function BirthdayForm({ onSubmit }) {
   const [name, setName] = useState({
@@ -20,7 +23,7 @@ function BirthdayForm({ onSubmit }) {
 
   return (
     <>
-      <form onSubmit={handleSubmit}>
+      <form className="birthday-form" onSubmit={handleSubmit}>
         <label htmlFor="firstName">First Name</label>
         <input
           type="text"
@@ -39,14 +42,8 @@ function BirthdayForm({ onSubmit }) {
           required
         />
 
-        <label htmlFor="birthday">Date of Birthday</label>
-        <input
-          type="date"
-          id="birthday"
-          value={dob}
-          onChange={(e) => setDob(e.target.value)}
-          required
-        />
+        <label>Date of Birthday</label>
+        <DateOfBirthPicker onChange={setDob} />
 
         <button type="submit">Calculate Days Until Birthday</button>
       </form>
