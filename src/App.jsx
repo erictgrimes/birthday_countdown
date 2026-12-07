@@ -6,10 +6,10 @@ import "./App.css";
 function App() {
   const [result, setResult] = useState(null);
   return (
-    <>
+    <main className="app">
       {!result && <BirthdayForm onSubmit={setResult} />}
       {result && <BirthdayTile name={result.name} days={result.days} />}
-    </>
+    </main>
   );
 }
 
