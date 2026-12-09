@@ -1,3 +1,5 @@
+import "./BirthdayTile.css";
+
 function BirthdayTile({ name, days }) {
   let message = "";
 
@@ -10,10 +12,18 @@ function BirthdayTile({ name, days }) {
   }
 
   return (
-    <div className="birthday-tile">
+    <div className={`birthday-tile ${days === 0 ? "celebrate" : ""}`}>
       <h2>
-        Hello, {name.first} {name.last}, {message}
+        Hello {name.first} {name.last},
       </h2>
+
+      {days === 0 ? (
+        <span className="birthday-emoji">🎉 🎂 🎉</span>
+      ) : (
+        <span className="birthday-days">{days}</span>
+      )}
+
+      <p>{message}</p>
     </div>
   );
 }

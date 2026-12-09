@@ -33,24 +33,50 @@ function DateOfBirthPicker({ onChange }) {
     const newMonth = e.target.value;
     setMonth(newMonth);
 
-    const maxDays = new Date(
-      Number(year || 2000),
-      Number(newMonth),
-      0,
-    ).getDate();
-    if (day > maxDays) {
-      setDay("");
-    }
+    const maxDays = newMonth
+      ? new Date(Number(year || 2000), Number(newMonth), 0).getDate()
+      : 31;
+
+    const newDay = Number(day) > maxDays ? "" : day;
+
+    setMonth(newMonth);
+    setDay(newDay);
+
+    updateDob(newMonth, newDay, year);
+  }
+
+  function handleDayChange(e) {
+    const newDay = e.target.value;
+
+    setDay(newDay);
+
+    updateDob(month, newDay, year);
   }
 
   function handleYearChange(e) {
     const newYear = e.target.value;
-    setYear(newYear);
 
-    const maxDays = new Date(Number(newYear), Number(month), 0).getDate();
-    if (month && Number(day) > maxDays) {
-      setDay("");
+    const maxDays = month
+      ? new Date(Number(newYear || 2000), Number(month), 0).getDate()
+      : 31;
+
+    const newDay = Number(day) > maxDays ? "" : day;
+
+    setYear(newYear);
+    setDay(newDay);
+    updateDob(month, newDay, newYear);
+  }
+  
+  function updateDob(month, day, year) {
+    if (!month || !day || !year) {
+      onChange("");
+      return;
     }
+
+    const formattedMonth = month.padStart(2, "0");
+    const formattedDay = day.padStart(2, "0");
+    const formattedDate = `${year}-${formattedMonth}-${formattedDay}`;
+    onChange(formattedDate);
   }
 
   return (
@@ -71,7 +97,7 @@ function DateOfBirthPicker({ onChange }) {
       <select
         aria-label="Birth day"
         value={day}
-        onChange={(e) => setDay(e.target.value)}
+        onChange={handleDayChange}
         required
       >
         <option value="">Day</option>
