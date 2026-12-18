@@ -7,12 +7,28 @@ function AuthForm({ onSubmit }) {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
+  function handleModeChange() {
+    setIsLogin(!isLogin);
+    setPassword("");
+    setConfirmPassword("");
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    if (isLogin) {
+      console.log("Logging In");
+    } else {
+      console.log("Creating Account");
+    }
+  }
+
   return (
     <div className="auth-container">
       <h2>{isLogin ? "Welcome Back" : "Create Account"}</h2>
 
-      <form className="auth-form">
-        <label htmlForm="email">Email</label>
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <label htmlFor="email">Email</label>
         <input
           type="email"
           id="email"
@@ -51,7 +67,7 @@ function AuthForm({ onSubmit }) {
 
       <p>
         {isLogin ? "Don't have an account?" : "Already have an account?"}
-        <button type="button" onClick={() => setIsLogin(!isLogin)}>
+        <button type="button" onClick={handleModeChange}>
           {isLogin ? "Sign Up" : "Log In"}
         </button>
       </p>
