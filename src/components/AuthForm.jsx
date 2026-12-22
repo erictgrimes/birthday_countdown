@@ -1,11 +1,12 @@
 import { useState } from "react";
 import "./AuthForm.css";
 
-function AuthForm({ onSubmit }) {
+function AuthForm() {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [error, setError] = useState("");
 
   function handleModeChange() {
     setIsLogin(!isLogin);
@@ -15,6 +16,13 @@ function AuthForm({ onSubmit }) {
 
   function handleSubmit(e) {
     e.preventDefault();
+
+    setError("");
+
+    if (!isLogin && password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
 
     if (isLogin) {
       console.log("Logging In");
@@ -61,11 +69,15 @@ function AuthForm({ onSubmit }) {
             />
           </>
         )}
-
+        {error && (
+          <p className="auth-error" role="alert">
+            {error}
+           </p>
+        )}
         <button type="submit">{isLogin ? "Log In" : "Create Account"}</button>
       </form>
 
-      <p>
+      <p className="auth-toggle">
         {isLogin ? "Don't have an account?" : "Already have an account?"}
         <button type="button" onClick={handleModeChange}>
           {isLogin ? "Sign Up" : "Log In"}
